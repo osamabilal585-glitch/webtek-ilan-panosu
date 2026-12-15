@@ -1,4 +1,4 @@
-
+import { ilanlariGetir } from "./veri.js";
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 
 const ADRES = "ilanlar.json";
@@ -71,16 +71,8 @@ async function baslat() {
     durum("yukleniyor", "İlanlar yükleniyor…");
 
     try {
-        const yanit = await fetch(ADRES);
-
-        if (!yanit.ok) {
-            throw new Error(`HTTP ${yanit.status}`);
-        }
-
-        ilanlar = await yanit.json();
-
-        ciz(ilanlar);
-
+        ilanlar = await ilanlariGetir(ADRES);
+        filtrele();
     } catch (hata) {
         durum("hata", "İlanlar yüklenemedi: " + hata.message);
     }
