@@ -68,4 +68,28 @@ async function baslat() {
     }
 }
 
+
+function filtrele() {
+    const alan = $("#alan").value;
+    const arama = $("#arama").value
+        .trim().toLocaleLowerCase("tr");
+
+    const sonuc = ilanlar.filter(ilan => {
+        const alanUygun =
+            alan === "" || ilan.alan === alan;
+
+        const metinUygun =
+            ilan.pozisyon.toLocaleLowerCase("tr").includes(arama) ||
+            ilan.firma.toLocaleLowerCase("tr").includes(arama);
+
+        return alanUygun && metinUygun;
+    });
+
+    ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
+
 baslat();
+

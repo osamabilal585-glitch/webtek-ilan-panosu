@@ -143,3 +143,28 @@ footer {
         padding: 15px;
     }
 }
+
+.filtreler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtreler select,
+.filtreler input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filtreler label {
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .filtreler {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
