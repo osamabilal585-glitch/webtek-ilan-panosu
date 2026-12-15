@@ -12,6 +12,15 @@ const ALAN_ADI = {
 };
 
 let ilanlar = [];
+const DEPO_ANAHTARI = "basvuracaklarim";
+
+let liste = JSON.parse(
+    localStorage.getItem(DEPO_ANAHTARI) || "[]"
+);
+
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent = liste.length;
+}
 
 function durum(tur, mesaj) {
     $("#durum").dataset.durum = tur;
@@ -36,7 +45,16 @@ function kart(ilan) {
     const aciklama = document.createElement("p");
     aciklama.textContent = ilan.aciklama;
 
-    li.append(baslik, firma, bilgi, aciklama);
+    const buton = document.createElement("button");
+
+buton.type = "button";
+buton.className = "basvur";
+
+buton.textContent = liste.includes(ilan.id)
+    ? "Listemden çıkar"
+    : "Listeme ekle";
+
+li.append(baslik, firma, bilgi, aciklama, buton);
     return li;
 }
 
@@ -91,5 +109,29 @@ function filtrele() {
 $("#alan").addEventListener("change", filtrele);
 $("#arama").addEventListener("input", filtrele);
 
+
+$("#ilanlar").addEventListener("click", function (event) {
+    const buton = event.target.closest(".basvur");
+
+    if (!buton) return;
+
+    const id = Number(buton.closest(".kart").dataset.id);
+
+    if (liste.includes(id)) {
+        liste = liste.filter(no => no !== id);
+    } else {
+        liste.push(id);
+    }
+
+    localStorage.setItem(
+        DEPO_ANAHTARI,
+        JSON.stringify(liste)
+    );
+
+    sayaciGuncelle();
+    filtrele();
+});
+
+sayaciGuncelle();
 baslat();
 
